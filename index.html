@@ -6,31 +6,34 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <title>THE WARDROBE｜英国クラシックを、日常に。</title>
+  <meta name="description" content="THE WARDROBEは英国のクラシックスタイルを取り入れたセレクトショップです。長く愛用できる上品なアイテムと、おすすめのコーディネートをご紹介します。">
 
-  <!-- Google Fonts -->
+  <meta name="theme-color" content="#243b32">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Noto+Serif+JP:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="style.css">
+  <script src="motion.js" defer></script>
 </head>
 
 <body>
 
-  <!-- ヘッダー -->
   <header class="site-header">
     <div class="inner">
 
-      <a class="logo" href="index.html">
+      <a class="logo" href="index.html" aria-label="THE WARDROBE トップページ">
         THE WARDROBE
         <span>BRITISH CLASSIC COLLECTION</span>
       </a>
 
-      <nav>
+      <nav aria-label="メインナビゲーション">
         <ul>
           <li><a href="#features">COLLECTION</a></li>
           <li><a href="#recommend">SELECTION</a></li>
           <li><a href="#about">ABOUT</a></li>
+          <li><a href="contact.html">CONTACT</a></li>
         </ul>
       </nav>
 
@@ -40,7 +43,6 @@
 
   <main>
 
-    <!-- メインビジュアル -->
     <section class="hero">
       <div class="inner">
 
@@ -50,7 +52,10 @@
 
             <div class="main-image">
               <img src="images/main.jpg"
-                   alt="英国クラシックスタイルのファッション">
+                   alt="英国クラシックスタイルのファッション"
+                   width="1000"
+                   height="750"
+                   fetchpriority="high">
               <div class="image-label">THE ART OF DRESSING</div>
             </div>
 
@@ -79,7 +84,6 @@
           </div>
 
 
-          <!-- おすすめ商品 -->
           <aside class="hero-side" id="recommend">
 
             <div class="side-heading">
@@ -89,7 +93,10 @@
 
             <article class="side-card">
               <img src="images/recommend-01.jpg"
-                   alt="クラシックなトップス">
+                   alt="クラシックなトップス"
+                   width="300"
+                   height="330"
+                   loading="lazy">
               <div>
                 <h3>CLASSIC TOPS</h3>
                 <p>上品で落ち着いたトップス。</p>
@@ -98,7 +105,10 @@
 
             <article class="side-card">
               <img src="images/recommend-02.jpg"
-                   alt="クラシックなボトムス">
+                   alt="クラシックなボトムス"
+                   width="300"
+                   height="330"
+                   loading="lazy">
               <div>
                 <h3>TIMELESS BOTTOMS</h3>
                 <p>長く愛用できる定番アイテム。</p>
@@ -107,7 +117,10 @@
 
             <article class="side-card">
               <img src="images/recommend-03.jpg"
-                   alt="英国風のファッションアイテム">
+                   alt="英国風のファッションアイテム"
+                   width="300"
+                   height="330"
+                   loading="lazy">
               <div>
                 <h3>DAILY ESSENTIALS</h3>
                 <p>毎日の装いに上質なアクセントを。</p>
@@ -121,7 +134,6 @@
     </section>
 
 
-    <!-- コレクション -->
     <section class="features" id="features">
       <div class="inner">
 
@@ -135,7 +147,10 @@
 
           <article class="card">
             <img src="images/item-01.jpg"
-                 alt="クラシックなジャケット">
+                 alt="クラシックなジャケット"
+                 width="500"
+                 height="650"
+                 loading="lazy">
             <div class="card-info">
               <p class="card-category">OUTERWEAR</p>
               <h3>クラシックジャケット</h3>
@@ -145,7 +160,10 @@
 
           <article class="card">
             <img src="images/item-02.jpg"
-                 alt="シンプルなパンツ">
+                 alt="シンプルなパンツ"
+                 width="500"
+                 height="650"
+                 loading="lazy">
             <div class="card-info">
               <p class="card-category">BOTTOMS</p>
               <h3>ベーシックパンツ</h3>
@@ -155,7 +173,10 @@
 
           <article class="card">
             <img src="images/item-03.jpg"
-                 alt="上品なシャツ">
+                 alt="上品なシャツ"
+                 width="500"
+                 height="650"
+                 loading="lazy">
             <div class="card-info">
               <p class="card-category">TOPS</p>
               <h3>エレガントシャツ</h3>
@@ -165,7 +186,10 @@
 
           <article class="card">
             <img src="images/item-04.jpg"
-                 alt="クラシックなファッション小物">
+                 alt="クラシックなファッション小物"
+                 width="500"
+                 height="650"
+                 loading="lazy">
             <div class="card-info">
               <p class="card-category">ACCESSORIES</p>
               <h3>クラシック小物</h3>
@@ -179,7 +203,6 @@
     </section>
 
 
-    <!-- ブランド紹介 -->
     <section class="story" id="about">
       <div class="inner">
 
@@ -200,17 +223,19 @@
 
         <p class="story-en">TIMELESS STYLE, YOUR OWN WAY.</p>
 
+        <a class="btn story-btn" href="contact.html">お問い合わせ</a>
+
       </div>
     </section>
 
   </main>
 
 
-  <!-- フッター -->
   <footer>
     <div class="inner">
       <p class="footer-logo">THE WARDROBE</p>
       <p>BRITISH CLASSIC COLLECTION</p>
+      <p><a href="contact.html">CONTACT</a></p>
       <p class="copyright">© 2026 THE WARDROBE</p>
     </div>
   </footer>

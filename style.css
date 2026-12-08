@@ -5,7 +5,7 @@
    ============================================================ */
 
 
-/* ---- 1. カラー ---- */
+/* ---- 1. カラー・余白 ---- */
 :root {
   --base: #e9e2d4;
   --base-sub: #ded5c4;
@@ -14,11 +14,7 @@
   --burgundy: #673b3d;
   --text: #302f29;
   --white: #f8f5ed;
-}
 
-
-/* ---- 余白 ---- */
-:root {
   --s1: .5rem;
   --s2: 1rem;
   --s3: 1.5rem;
@@ -35,6 +31,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 2rem;
 }
 
 body {
@@ -47,18 +44,29 @@ body {
 
 img {
   display: block;
-  width: 100%;
-  height: 100%;
+  max-width: 100%;
+  height: auto;
   object-fit: cover;
 }
 
 a {
-  transition: .3s;
+  transition: color .3s, background-color .3s,
+              border-color .3s, transform .3s;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
 }
 
 
 /* ---- 3. 中身の幅 ---- */
 .inner {
+  width: 100%;
   max-width: 1080px;
   margin: 0 auto;
 }
@@ -145,13 +153,16 @@ footer {
 /* メイン画像 */
 .main-image {
   position: relative;
-  height: 400px;
+  aspect-ratio: 4 / 3;
   overflow: hidden;
   border: 5px solid var(--white);
   outline: 1px solid var(--accent);
 }
 
 .main-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
   transition: transform .6s;
 }
 
@@ -223,6 +234,7 @@ footer {
 .btn:hover {
   background-color: var(--burgundy);
   border-color: var(--burgundy);
+  transform: translateY(-2px);
 }
 
 .text-link {
@@ -312,7 +324,7 @@ footer {
 /* 商品カード */
 .cards {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: var(--s3);
 }
 
@@ -322,6 +334,7 @@ footer {
 }
 
 .card img {
+  width: 100%;
   height: 250px;
   border: 4px solid var(--base);
   transition: transform .5s;
@@ -391,6 +404,10 @@ footer {
   margin-top: var(--s4);
 }
 
+.story-btn {
+  margin-top: var(--s3);
+}
+
 
 /* ---- 10. フッター ---- */
 footer {
@@ -414,6 +431,17 @@ footer p:nth-child(2) {
   letter-spacing: .2em;
 }
 
+footer a {
+  color: var(--white);
+  font-family: "Cormorant Garamond", serif;
+  font-size: .85rem;
+  text-decoration: none;
+}
+
+footer a:hover {
+  color: var(--accent);
+}
+
 .copyright {
   border-top: 1px solid rgba(255,255,255,.2);
   margin-top: var(--s3);
@@ -422,10 +450,33 @@ footer p:nth-child(2) {
 }
 
 
-/* ---- 11. スマートフォン対応 ---- */
+/* ---- 11. アニメーション ---- */
+@media (prefers-reduced-motion: no-preference) {
+  .hero-text,
+  .side-card,
+  .section-heading,
+  .card,
+  .story .inner {
+    animation: fade-up .7s ease both;
+  }
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(15px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+
+/* ---- 12. スマートフォン対応 ---- */
 @media (max-width: 700px) {
 
-  /* ヘッダー */
   .site-header .inner {
     flex-direction: column;
     align-items: center;
@@ -446,8 +497,6 @@ footer p:nth-child(2) {
     font-size: .85rem;
   }
 
-
-  /* メインビジュアル */
   .hero {
     padding-top: var(--s3);
     padding-bottom: var(--s4);
@@ -459,7 +508,6 @@ footer p:nth-child(2) {
   }
 
   .main-image {
-    height: auto;
     aspect-ratio: 4 / 3;
   }
 
@@ -467,15 +515,13 @@ footer p:nth-child(2) {
     font-size: 1.55rem;
   }
 
-
-  /* おすすめ商品 */
   .hero-side {
     border-left: none;
     border-top: 1px solid var(--accent);
     padding-left: 0;
     padding-top: var(--s3);
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--s2);
   }
 
@@ -495,8 +541,6 @@ footer p:nth-child(2) {
     margin-bottom: var(--s1);
   }
 
-
-  /* 商品一覧 */
   .features {
     padding-top: var(--s4);
     padding-bottom: var(--s4);
@@ -507,7 +551,7 @@ footer p:nth-child(2) {
   }
 
   .cards {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--s2);
   }
 
@@ -516,8 +560,6 @@ footer p:nth-child(2) {
     aspect-ratio: 3 / 4;
   }
 
-
-  /* ブランド紹介 */
   .story {
     padding-top: var(--s4);
     padding-bottom: var(--s4);
@@ -526,5 +568,64 @@ footer p:nth-child(2) {
   .story h2 {
     font-size: 1.45rem;
   }
+}
 
+
+/* ---- 13. 小さいスマートフォン ---- */
+@media (max-width: 380px) {
+  .site-header,
+  main > section,
+  footer {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  .hero h1 {
+    font-size: 1.35rem;
+  }
+
+  .hero-side {
+    grid-template-columns: 1fr;
+  }
+
+  .side-card {
+    display: flex;
+    align-items: center;
+  }
+
+  .side-card img {
+    width: 90px;
+    height: 100px;
+  }
+
+  .cards {
+    gap: .75rem;
+  }
+}
+
+
+/* ---- 14. 動きを減らす設定 ---- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+/* ---- スクロールアニメーション ---- */
+@media (prefers-reduced-motion: no-preference) {
+  .motion-item {
+    opacity: 0;
+    transform: translateY(15px);
+    transition: opacity .6s ease, transform .6s ease;
+  }
+
+  .motion-item.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
