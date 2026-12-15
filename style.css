@@ -150,7 +150,6 @@ footer {
   align-items: start;
 }
 
-/* メイン画像 */
 .main-image {
   position: relative;
   aspect-ratio: 4 / 3;
@@ -182,11 +181,6 @@ footer {
   padding: .6rem 1.2rem;
 }
 
-/* キャッチコピー */
-.hero-text {
-  padding-top: var(--s3);
-}
-
 .eyebrow {
   color: var(--burgundy);
   font-family: "Cormorant Garamond", serif;
@@ -202,6 +196,10 @@ footer {
   font-weight: 500;
   line-height: 1.8;
   margin-bottom: var(--s2);
+}
+
+.hero-text {
+  padding-top: var(--s3);
 }
 
 .hero-text > p:not(.eyebrow) {
@@ -410,7 +408,13 @@ footer {
 }
 
 
-/* ---- 10. コレクション・プライバシーページ ---- */
+/* ---- 10. ABOUTページ ---- */
+.about-cards {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+
+/* ---- 11. コレクション・プライバシーページ ---- */
 .collection-page {
   background-color: var(--white);
   padding-top: var(--s4);
@@ -466,8 +470,6 @@ footer {
   color: #777064;
 }
 
-
-/* コレクションページの案内 */
 .collection-message {
   margin-top: var(--s5);
   padding: var(--s4) var(--s3);
@@ -492,7 +494,7 @@ footer {
 }
 
 
-/* ---- 11. プライバシーポリシー ---- */
+/* ---- 12. プライバシーポリシー ---- */
 .privacy-content {
   max-width: 850px;
   margin: var(--s4) auto 0;
@@ -530,7 +532,7 @@ footer {
 }
 
 
-/* ---- 12. お問い合わせページ ---- */
+/* ---- 13. お問い合わせページ ---- */
 .contact-page {
   background-color: var(--white);
   padding-top: var(--s4);
@@ -658,7 +660,7 @@ main input[type="checkbox"] {
 }
 
 
-/* ---- 13. フッター ---- */
+/* ---- 14. フッター ---- */
 footer {
   background-color: #192a23;
   color: var(--white);
@@ -699,7 +701,7 @@ footer a:hover {
 }
 
 
-/* ---- 14. アニメーション ---- */
+/* ---- 15. アニメーション ---- */
 @media (prefers-reduced-motion: no-preference) {
   .hero-text,
   .side-card,
@@ -723,7 +725,7 @@ footer a:hover {
 }
 
 
-/* ---- 15. スマートフォン対応 ---- */
+/* ---- 16. スマートフォン対応 ---- */
 @media (max-width: 700px) {
 
   .site-header .inner {
@@ -805,6 +807,10 @@ footer a:hover {
     gap: var(--s2);
   }
 
+  .about-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .card img {
     height: auto;
     aspect-ratio: 3 / 4;
@@ -857,8 +863,9 @@ footer a:hover {
 }
 
 
-/* ---- 16. 小さいスマートフォン ---- */
+/* ---- 17. 小さいスマートフォン ---- */
 @media (max-width: 380px) {
+
   .site-header,
   main > section,
   footer {
@@ -890,7 +897,7 @@ footer a:hover {
 }
 
 
-/* ---- 17. 動きを減らす設定 ---- */
+/* ---- 18. 動きを減らす設定 ---- */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -903,8 +910,9 @@ footer a:hover {
 }
 
 
-/* ---- 18. スクロールアニメーション ---- */
+/* ---- 19. スクロールアニメーション ---- */
 @media (prefers-reduced-motion: no-preference) {
+
   .motion-item {
     opacity: 0;
     transform: translateY(15px);
